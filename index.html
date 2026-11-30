@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAMPUS BRIDGE — Education Without Barriers.</title>
+  
+  <!-- Google Fonts: Manrope (Display), Inter (UI/Body), Kalam & Caveat (Handwritten Study Notes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Kalam:wght@300;400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            purewhite: '#FFFFFF',
+            offwhite: '#F7F7F7',
+            softgrey: '#EAEAEA',
+            medgrey: '#858585',
+            charcoal: '#222222',
+            pureblack: '#000000',
+          },
+          fontFamily: {
+            display: ['Manrope', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            kalam: ['Kalam', 'cursive'],
+            caveat: ['Caveat', 'cursive'],
+          },
+          letterSpacing: {
+            editorial: '-0.03em',
+            caps: '0.14em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       STRICT MONOCHROME DESIGN TOKENS & ACCESSIBILITY OVERRIDES
+       Colours permitted: #FFFFFF, #F7F7F7, #EAEAEA, #858585, #222222, #000000
+       ========================================================================== */
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F7F7F7;
+      --border-hairline: #EAEAEA;
+      --text-muted: #858585;
+      --text-body: #222222;
+      --text-strong: #000000;
+      --btn-bg: #000000;
+      --btn-text: #FFFFFF;
+      --font-scale: 1;
+    }
+
+    /* High Contrast Inverted Mode */
+    html.a11y-inverted {
+      --bg-primary: #000000;
+      --bg-secondary: #000000;
+      --border-hairline: #858585;
+      --text-muted: #EAEAEA;
+      --text-body: #FFFFFF;
+      --text-strong: #FFFFFF;
+      --btn-bg: #FFFFFF;
+      --btn-text: #000000;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      background-color: var(--bg-primary);
+      color: var(--text-body);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-body);
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Dyslexia-Friendly Typography Toggle */
+    html.a11y-dyslexia body,
+    html.a11y-dyslexia p,
+    html.a11y-dyslexia input,
+    html.a11y-dyslexia textarea,
+    html.a11y-dyslexia button {
+      letter-spacing: 0.06em !important;
+      word-spacing: 0.14em !important;
+      line-height: 1.85 !important;
+    }
+
+    /* Reduced Motion Toggle */
+    html.a11y-reduced-motion *,
+    html.a11y-reduced-motion *::before,
+    html.a11y-reduced-motion *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* Dynamic Theme Surface Helpers */
+    .surface-primary {
+      background-color: var(--bg-primary);
+      color: var(--text-body);
+    }
+    .surface-secondary {
+      background-color: var(--bg-secondary);
+      color: var(--text-body);
+    }
+    .border-hairline {
+      border-color: var(--border-hairline);
+    }
+    .border-strong {
+      border-color: var(--text-strong);
+    }
+    .text-strong {
+      color: var(--text-strong);
+    }
+    .text-body {
+      color: var(--text-body);
+    }
+    .text-muted {
+      color: var(--text-muted);
+    }
+    .btn-primary {
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+      border: 1px solid var(--text-strong);
+    }
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-strong);
+      border: 1px solid var(--text-strong);
+    }
+    .btn-outline:hover {
+      background-color: var(--btn-bg);
+      color: var(--btn-text);
+    }
+
+    /* Custom Monochrome Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #858585;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #000000;
+    }
+
+    /* Focus Visible Ring strictly Monochrome */
+    *:focus-visible {
+      outline: 2px solid var(--text-strong);
+      outline-offset: 2px;
+    }
+
+    /* Handwritten Study Notes Paper Textures (Strictly Monochrome) */
+    .paper-ruled {
+      background-color: #FFFFFF;
+      color: #000000;
+      background-image: linear-gradient(to bottom, transparent 35px, #EAEAEA 36px);
+      background-size: 100% 36px;
+      line-height: 36px;
+    }
+    .paper-grid {
+      background-color: #FFFFFF;
+      color: #000000;
+      background-image: radial-gradient(#858585 1px, transparent 1px);
+      background-size: 20px 20px;
+      line-height: 34px;
+    }
+    html.a11y-inverted .paper-ruled {
+      background-color: #000000;
+      color: #FFFFFF;
+      background-image: linear-gradient(to bottom, transparent 35px, #222222 36px);
+    }
+    html.a11y-inverted .paper-grid {
+      background-color: #000000;
+      color: #FFFFFF;
+      background-image: radial-gradient(#858585 1px, transparent 1px);
+    }
+
+    /* Monochrome Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 2px;
+      background: var(--border-hairline);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      background: var(--text-strong);
+      border: 2px solid var(--bg-primary);
+      cursor: pointer;
+    }
+
+    /* Audio Waveform Animation */
+    @keyframes eqPulse {
+      0%, 100% { transform: scaleY(0.25); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqPulse 0.9s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.1s; }
+    .eq-bar:nth-child(5) { animation-delay: 0.4s; }
+
+    /* Print / PDF Export Stylesheet */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-notes-sheet, #printable-notes-sheet * {
+        visibility: visible;
+      }
+      #printable-notes-sheet {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        border: none !important;
+        padding: 24px !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+
+  <!-- ========================================================================
+       LIVE VISUAL CAPTIONS BANNER (For Deaf / Hard-of-Hearing Accessibility)
+       ======================================================================== -->
+  <div id="live-caption-banner" class="hidden sticky top-0 z-50 border-b border-strong surface-primary px-4 py-2.5 text-center">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-4">
+      <span class="text-[11px] font-semibold uppercase tracking-caps px-2 py-0.5 border border-strong text-strong shrink-0">LIVE CAPTIONS</span>
+      <p id="live-caption-text" class="text-sm font-medium text-strong truncate flex-1">
+        Waiting for voice or AI tutor output...
+      </p>
+      <button onclick="toggleA11y('captions')" class="text-xs uppercase tracking-caps underline text-muted hover:text-strong shrink-0">Close</button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       EDITORIAL TOP HEADER & UNIVERSAL ACCESSIBILITY CONTROLS
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 surface-primary border-b border-hairline">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Identity -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-9 h-9 border border-strong flex items-center justify-center font-display font-extrabold text-sm tracking-tighter text-strong group-hover:bg-black group-hover:text-white transition-colors">
+          CB
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-extrabold text-base sm:text-lg tracking-editorial text-strong leading-none">
+            CAMPUS BRIDGE
+          </span>
+          <span class="hidden sm:inline-block text-[10px] uppercase tracking-caps text-muted mt-1" data-i18n="tagline">
+            Education Without Barriers.
+          </span>
+        </div>
+      </a>
+
+      <!-- Center Editorial Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden xl:flex items-center gap-8 text-xs font-medium uppercase tracking-caps">
+        <button onclick="switchStudioTab('tutor')" class="nav-link text-strong border-b border-strong pb-1 transition-all" data-tab-target="tutor" data-i18n="nav_studio">
+          Learn Studio
+        </button>
+        <button onclick="activateVoiceImmediately()" class="nav-link text-muted hover:text-strong pb-1 transition-all" data-i18n="nav_voice">
+          Live Voice Tutor
+        </button>
+        <button onclick="switchStudioTab('simulations')" class="nav-link text-muted hover:text-strong pb-1 transition-all" data-tab-target="simulations" data-i18n="nav_sims">
+          Simulations &amp; Visuals
+        </button>
+        <button onclick="switchStudioTab('notes')" class="nav-link text-muted hover:text-strong pb-1 transition-all" data-tab-target="notes" data-i18n="nav_notes">
+          Handwritten Notes &amp; PDF
+        </button>
+        <button onclick="switchStudioTab('quiz')" class="nav-link text-muted hover:text-strong pb-1 transition-all" data-tab-target="quiz" data-i18n="nav_quiz">
+          Assessments
+        </button>
+      </nav>
+
+      <!-- Right Controls: Language Selector & Universal Accessibility Drawer Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Multilingual Selector -->
+        <div class="relative">
+          <label for="language-select" class="sr-only">Select Language</label>
+          <select id="language-select" onchange="changeLanguage(this.value)"
+            class="appearance-none surface-primary border border-hairline hover:border-strong text-strong text-xs font-medium px-3 py-2.5 pr-8 cursor-pointer focus:border-strong">
+            <option value="en">EN · English</option>
+            <option value="hi">HI · हिन्दी (Hindi)</option>
+            <option value="kn">KN · ಕನ್ನಡ (Kannada)</option>
+            <option value="es">ES · Español</option>
+            <option value="fr">FR · Français</option>
+            <option value="ar">AR · العربية (Arabic)</option>
+            <option value="ja">JA · 日本語 (Japanese)</option>
+          </select>
+          <span class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-strong">▼</span>
+        </div>
+
+        <!-- Accessibility Drawer Toggle -->
+        <button id="a11y-toggle-btn" onclick="toggleA11yDrawer()" aria-expanded="false" aria-controls="a11y-drawer"
+          class="btn-outline px-3 sm:px-4 py-2.5 text-xs font-semibold uppercase tracking-caps flex items-center gap-2 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="5" r="2"/>
+            <path d="M5 9h14M12 9v6m0 0l-3 6m3-6l3 6"/>
+          </svg>
+          <span class="hidden sm:inline" data-i18n="accessibility">Accessibility</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Universal Accessibility Toolbar Drawer -->
+    <div id="a11y-drawer" class="hidden border-t border-hairline surface-secondary">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 mb-4 border-b border-hairline">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-caps text-muted">UNIVERSAL DESIGN ENGINE</p>
+            <h2 class="font-display font-bold text-base text-strong">Customize Sensory, Cognitive &amp; Visual Preferences</h2>
+          </div>
+          <button onclick="resetA11y()" class="text-xs uppercase tracking-caps underline text-muted hover:text-strong self-start lg:self-auto">
+            Reset All Defaults
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <!-- High Contrast Inverted -->
+          <button id="btn-a11y-inverted" onclick="toggleA11y('inverted')"
+            class="p-3.5 border border-hairline surface-primary text-left flex flex-col justify-between gap-2 hover:border-strong transition-colors">
+            <span class="text-[10px] uppercase tracking-caps text-muted">Visual Contrast</span>
+            <span class="text-xs font-semibold text-strong">High-Contrast Inverted</span>
+          </button>
+
+          <!-- Dyslexia Spacing -->
+          <button id="btn-a11y-dyslexia" onclick="toggleA11y('dyslexia')"
+            class="p-3.5 border border-hairline surface-primary text-left flex flex-col justify-between gap-2 hover:border-strong transition-colors">
+            <span class="text-[10px] uppercase tracking-caps text-muted">Reading Aid</span>
+            <span class="text-xs font-semibold text-strong">Dyslexia Spacing</span>
+          </button>
+
+          <!-- Text Scale -->
+          <div class="p-3.5 border border-hairline surface-primary flex flex-col justify-between gap-2">
+            <span class="text-[10px] uppercase tracking-caps text-muted">Typography Scale</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="setTextScale(1)" id="scale-1" class="px-2 py-1 text-xs font-semibold border border-strong btn-primary">100%</button>
+              <button onclick="setTextScale(1.15)" id="scale-1.15" class="px-2 py-1 text-xs font-semibold border border-hairline text-strong">115%</button>
+              <button onclick="setTextScale(1.3)" id="scale-1.3" class="px-2 py-1 text-xs font-semibold border border-hairline text-strong">130%</button>
+            </div>
+          </div>
+
+          <!-- Auto Read Aloud -->
+          <button id="btn-a11y-autoread" onclick="toggleA11y('autoread')"
+            class="p-3.5 border border-hairline surface-primary text-left flex flex-col justify-between gap-2 hover:border-strong transition-colors">
+            <span class="text-[10px] uppercase tracking-caps text-muted">Screen Reader / Voice</span>
+            <span class="text-xs font-semibold text-strong">Auto-Read Aloud: <span id="status-autoread">OFF</span></span>
+          </button>
+
+          <!-- Visual Captions Banner -->
+          <button id="btn-a11y-captions" onclick="toggleA11y('captions')"
+            class="p-3.5 border border-hairline surface-primary text-left flex flex-col justify-between gap-2 hover:border-strong transition-colors">
+            <span class="text-[10px] uppercase tracking-caps text-muted">Deaf / Hard-of-Hearing</span>
+            <span class="text-xs font-semibold text-strong">Live Visual Captions</span>
+          </button>
+
+          <!-- Reduced Motion -->
+          <button id="btn-a11y-motion" onclick="toggleA11y('motion')"
+            class="p-3.5 border border-hairline surface-primary text-left flex flex-col justify-between gap-2 hover:border-strong transition-colors">
+            <span class="text-[10px] uppercase tracking-caps text-muted">Vestibular Comfort</span>
+            <span class="text-xs font-semibold text-strong">Reduced Motion</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       EDITORIAL HERO SECTION (Jupiter Wine Minimalist Luxury Composition)
+       ======================================================================== -->
+  <main id="top">
+    <section class="border-b border-hairline">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12 lg:py-20">
+        
+        <!-- Editorial Metadata Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 mb-10 border-b border-hairline text-[11px] uppercase tracking-caps text-muted">
+          <span>ISSUE 01 — UNIVERSAL INTELLIGENCE ARCHITECTURE</span>
+          <span class="text-strong font-semibold" data-i18n="flow_banner">OPEN CAMPUS BRIDGE → START A CONVERSATION → LEARN ANYTHING</span>
+          <span>VOICE · MULTILINGUAL · ZERO-BARRIER</span>
+        </div>
+
+        <!-- Asymmetric Editorial Split Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          
+          <!-- Left Column: Bold Manrope Display Headline & Manifesto (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-caps text-muted mb-4" data-i18n="eyebrow">
+                AI-POWERED VOICE-FIRST LEARNING PLATFORM
+              </p>
+              <h1 class="font-display font-extrabold text-4xl sm:text-6xl xl:text-[68px] text-strong tracking-editorial leading-[1.03] mb-8" data-i18n="hero_title">
+                Every Learner.<br/>Every Language.<br/>Every Ability.
+              </h1>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 pt-6 border-t border-hairline">
+              <div class="sm:col-span-7">
+                <p class="text-base sm:text-lg text-body leading-relaxed font-light" data-i18n="hero_desc">
+                  Campus Bridge dismantles linguistic, sensory, and cognitive barriers to world-class education. Speak naturally in your native tongue, explore interactive simulations, visualize knowledge graphs, and export handwritten study sheets.
+                </p>
+              </div>
+              <div class="sm:col-span-5 flex flex-col justify-between gap-4 border-t sm:border-t-0 sm:border-l border-hairline pt-4 sm:pt-0 sm:pl-6">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-caps text-muted">PEDAGOGY ENGINE</span>
+                  <span class="font-display font-bold text-sm text-strong">Adaptive Socratic AI</span>
+                </div>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-caps text-muted">MODALITY</span>
+                  <span class="font-display font-bold text-sm text-strong">Real-Time Voice + Visual + PDF</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Immediate Conversation & Voice Launcher Card (5 cols) -->
+          <div class="lg:col-span-5 border border-strong surface-secondary p-6 sm:p-8">
+            <div class="flex items-center justify-between pb-4 mb-6 border-b border-hairline">
+              <span class="text-[11px] font-bold uppercase tracking-caps text-strong">INSTANT LAUNCHPAD</span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted">
+                <span class="w-2 h-2 bg-black inline-block"></span> READY
+              </span>
+            </div>
+
+            <label for="hero-topic-input" class="block font-display font-bold text-xl text-strong mb-2" data-i18n="launcher_heading">
+              What do you want to master today?
+            </label>
+            <p class="text-xs text-muted mb-5">
+              Type any concept, ask a question, or tap the microphone to begin a live voice session.
+            </p>
+
+            <!-- Input + Voice Trigger -->
+            <form onsubmit="handleHeroLaunch(event)" class="space-y-3">
+              <div class="relative">
+                <input id="hero-topic-input" type="text" placeholder="e.g., How does Quantum Entanglement work?"
+                  class="w-full surface-primary border border-strong px-4 py-4 pr-12 text-sm text-strong placeholder:text-muted focus:outline-none" />
+                <button type="button" onclick="activateVoiceImmediately()" title="Start Voice Input" aria-label="Start Voice Input"
+                  class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 border border-hairline hover:border-strong flex items-center justify-center text-strong transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="22"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="submit" class="btn-primary py-3.5 px-5 text-xs font-semibold uppercase tracking-caps flex items-center justify-center gap-2 transition-all">
+                  <span data-i18n="btn_start_learning">Start Learning</span>
+                  <span>→</span>
+                </button>
+                <button type="button" onclick="activateVoiceImmediately()"
+                  class="btn-outline py-3.5 px-5 text-xs font-semibold uppercase tracking-caps flex items-center justify-center gap-2 transition-all">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  </svg>
+                  <span data-i18n="btn_voice_session">Voice Session</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Curated Quick-Start Topic Pills -->
+            <div class="mt-6 pt-5 border-t border-hairline">
+              <span class="block text-[10px] font-semibold uppercase tracking-caps text-muted mb-3">
+                CURATED CURRICULUM STARTERS
+              </span>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="launchTopic('Quantum Entanglement')" class="text-xs px-3 py-1.5 surface-primary border border-hairline hover:border-strong text-strong transition-colors">
+                  Quantum Entanglement
+                </button>
+                <button onclick="launchTopic('Photosynthesis & Cellular Energy')" class="text-xs px-3 py-1.5 surface-primary border border-hairline hover:border-strong text-strong transition-colors">
+                  Photosynthesis
+                </button>
+                <button onclick="launchTopic('The Indian Constitution & Fundamental Rights')" class="text-xs px-3 py-1.5 surface-primary border border-hairline hover:border-strong text-strong transition-colors">
+                  Indian Constitution
+                </button>
+                <button onclick="launchTopic('Calculus Derivatives & Rate of Change')" class="text-xs px-3 py-1.5 surface-primary border border-hairline hover:border-strong text-strong transition-colors">
+                  Calculus Derivatives
+                </button>
+                <button onclick="launchTopic('Ancient Silk Road & World History')" class="text-xs px-3 py-1.5 surface-primary border border-hairline hover:border-strong text-strong transition-colors">
+                  World History
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         LIVE AI LEARNING STUDIO (Voice-First + Multi-Modal Workspace)
+         ======================================================================== -->
+    <section id="learning-studio" class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12 lg:py-16">
+      
+      <!-- Studio Top Control & Context Bar -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 mb-8 border-b border-strong">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-caps px-2.5 py-0.5 btn-primary">ACTIVE WORKSPACE</span>
+            <span id="active-language-badge" class="text-[11px] font-medium uppercase tracking-caps text-muted">LANGUAGE: ENGLISH</span>
+          </div>
+          <h2 id="studio-current-topic" class="font-display font-extrabold text-2xl sm:text-4xl text-strong tracking-editorial">
+            Quantum Entanglement
+          </h2>
+        </div>
+
+        <!-- Learner Adaptation & Voice Speed Controls -->
+        <div class="flex flex-wrap items-center gap-3">
+          <div>
+            <label for="learner-level" class="block text-[10px] uppercase tracking-caps text-muted mb-1">Pedagogy Level</label>
+            <select id="learner-level" onchange="updatePedagogyLevel(this.value)"
+              class="surface-primary border border-hairline focus:border-strong text-strong text-xs font-medium px-3 py-2">
+              <option value="Beginner / Intuitive">Beginner / Intuitive</option>
+              <option value="High School">High School</option>
+              <option value="University / Rigorous">University / Rigorous</option>
+              <option value="Simplified / Step-by-Step">Simplified / Step-by-Step</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="voice-rate" class="block text-[10px] uppercase tracking-caps text-muted mb-1">Voice Pace</label>
+            <select id="voice-rate"
+              class="surface-primary border border-hairline focus:border-strong text-strong text-xs font-medium px-3 py-2">
+              <option value="0.85">0.85x · Calm</option>
+              <option value="1" selected>1.0x · Natural</option>
+              <option value="1.25">1.25x · Brisk</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Studio Grid: Left = Live Voice & Socratic Conversation (5 cols) | Right = Multi-Modal Tabs (7 cols) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- LEFT PANEL: REAL-TIME VOICE & SOCRATIC AI TUTOR (5 Cols) -->
+        <div class="lg:col-span-5 border border-hairline surface-primary flex flex-col">
+          
+          <!-- Voice Console Header -->
+          <div class="p-5 border-b border-hairline surface-secondary flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button id="mic-toggle-btn" onclick="toggleVoiceRecognition()"
+                class="w-11 h-11 btn-primary flex items-center justify-center transition-all" aria-label="Toggle Microphone">
+                <svg id="mic-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+              </button>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="voice-status-label" class="font-display font-bold text-sm text-strong">Voice Tutor Standby</span>
+                  <!-- Monochrome Waveform Visualizer -->
+                  <div id="voice-waveform" class="hidden items-end gap-0.5 h-4">
+                    <span class="w-0.5 h-full bg-black eq-bar"></span>
+                    <span class="w-0.5 h-full bg-black eq-bar"></span>
+                    <span class="w-0.5 h-full bg-black eq-bar"></span>
+                    <span class="w-0.5 h-full bg-black eq-bar"></span>
+                    <span class="w-0.5 h-full bg-black eq-bar"></span>
+                  </div>
+                </div>
+                <p id="voice-interim-text" class="text-xs text-muted truncate max-w-[220px]">
+                  Click mic to speak or type below
+                </p>
+              </div>
+            </div>
+
+            <!-- Speech Synthesis Replay / Stop -->
+            <div class="flex items-center gap-1.5">
+              <button onclick="speakLastResponse()" title="Read Last Response Aloud"
+                class="px-2.5 py-1.5 border border-hairline hover:border-strong text-[11px] font-semibold uppercase tracking-caps text-strong">
+                Listen
+              </button>
+              <button onclick="stopSpeaking()" title="Stop Speech"
+                class="px-2.5 py-1.5 border border-hairline hover:border-strong text-[11px] font-semibold uppercase tracking-caps text-muted hover:text-strong">
+                Stop
+              </button>
+            </div>
+          </div>
+
+          <!-- Conversation Transcript Stream -->
+          <div id="chat-messages" role="log" aria-live="polite"
+            class="p-5 space-y-5 h-[440px] overflow-y-auto border-b border-hairline">
+            <!-- Initial Welcome & Lesson Message -->
+            <div class="border-l-2 border-strong pl-4 py-1">
+              <div class="flex items-center justify-between text-[10px] uppercase tracking-caps text-muted mb-1.5">
+                <span class="font-bold text-strong">CAMPUS BRIDGE AI</span>
+                <span>SOCRATIC TUTOR</span>
+              </div>
+              <p class="text-sm text-body leading-relaxed">
+                Welcome to <strong>Campus Bridge</strong>. I am ready to teach you anything in your preferred language and learning style. Ask a follow-up question by voice or text, or explore the <strong>Knowledge Map</strong>, <strong>Handwritten Notes</strong>, <strong>Interactive Simulations</strong>, and <strong>Assessments</strong> on the right.
+              </p>
+            </div>
+          </div>
+
+          <!-- Quick Socratic Follow-up Prompts -->
+          <div class="px-4 py-2.5 surface-secondary border-b border-hairline flex items-center gap-2 overflow-x-auto">
+            <span class="text-[10px] uppercase tracking-caps text-muted shrink-0">Ask:</span>
+            <button onclick="sendUserMessage('Explain this with a real-world everyday analogy.')"
+              class="text-xs px-2.5 py-1 surface-primary border border-hairline hover:border-strong text-strong whitespace-nowrap">
+              Real-world analogy
+            </button>
+            <button onclick="sendUserMessage('Break this down into 3 simple steps.')"
+              class="text-xs px-2.5 py-1 surface-primary border border-hairline hover:border-strong text-strong whitespace-nowrap">
+              3 simple steps
+            </button>
+            <button onclick="sendUserMessage('Test my understanding with a quick question.')"
+              class="text-xs px-2.5 py-1 surface-primary border border-hairline hover:border-strong text-strong whitespace-nowrap">
+              Quiz me
+            </button>
+          </div>
+
+          <!-- Chat Input Box -->
+          <form onsubmit="handleChatSubmit(event)" class="p-4 flex items-center gap-2">
+            <label for="chat-input" class="sr-only">Ask your AI Tutor</label>
+            <input id="chat-input" type="text" placeholder="Ask a question or request a deeper explanation..."
+              class="flex-1 surface-primary border border-hairline focus:border-strong px-3.5 py-3 text-sm text-strong placeholder:text-muted focus:outline-none" />
+            <button type="submit" id="chat-send-btn"
+              class="btn-primary px-5 py-3 text-xs font-semibold uppercase tracking-caps shrink-0">
+              Send
+            </button>
+          </form>
+        </div>
+
+        <!-- RIGHT PANEL: MULTI-MODAL LEARNING WORKSPACE (7 Cols) -->
+        <div class="lg:col-span-7 border border-hairline surface-primary">
+          
+          <!-- Multi-Modal Tab Navigation Bar -->
+          <div role="tablist" aria-label="Learning Modalities"
+            class="grid grid-cols-2 sm:grid-cols-4 border-b border-hairline surface-secondary">
+            <button role="tab" aria-selected="true" id="tab-btn-tutor" onclick="switchStudioTab('tutor')"
+              class="studio-tab-btn py-4 px-3 text-xs font-bold uppercase tracking-caps border-b-2 border-strong text-strong surface-primary transition-all">
+              01 · Visual &amp; Map
+            </button>
+            <button role="tab" aria-selected="false" id="tab-btn-notes" onclick="switchStudioTab('notes')"
+              class="studio-tab-btn py-4 px-3 text-xs font-semibold uppercase tracking-caps border-b-2 border-transparent text-muted hover:text-strong transition-all">
+              02 · Notes &amp; PDF
+            </button>
+            <button role="tab" aria-selected="false" id="tab-btn-simulations" onclick="switchStudioTab('simulations')"
+              class="studio-tab-btn py-4 px-3 text-xs font-semibold uppercase tracking-caps border-b-2 border-transparent text-muted hover:text-strong transition-all">
+              03 · Simulations
+            </button>
+            <button role="tab" aria-selected="false" id="tab-btn-quiz" onclick="switchStudioTab('quiz')"
+              class="studio-tab-btn py-4 px-3 text-xs font-semibold uppercase tracking-caps border-b-2 border-transparent text-muted hover:text-strong transition-all">
+              04 · Assessment
+            </button>
+          </div>
+
+          <!-- ================================================================
+               TAB 01: STRUCTURED VISUAL EXPLANATION & KNOWLEDGE GRAPH
+               ================================================================ -->
+          <div id="panel-tutor" role="tabpanel" class="p-6 sm:p-8 space-y-8">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-hairline">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-caps text-muted">STRUCTURED CONCEPT ARCHITECTURE</span>
+                <h3 class="font-display font-bold text-xl text-strong">Visual Breakdown &amp; Interactive Knowledge Map</h3>
+              </div>
+              <button onclick="regenerateCurrentTopicContent()" class="btn-outline px-3.5 py-2 text-xs font-semibold uppercase tracking-caps">
+                Refresh Synthesis
+              </button>
+            </div>
+
+            <!-- Interactive Monochrome SVG Knowledge Graph -->
+            <div class="border border-hairline surface-secondary p-4">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-[10px] font-bold uppercase tracking-caps text-strong">KNOWLEDGE VISUALIZATION (CLICK ANY NODE TO EXPLORE)</span>
+                <span id="selected-node-badge" class="text-[11px] text-muted">Core Concept Selected</span>
+              </div>
+              <div class="w-full overflow-x-auto">
+                <svg id="knowledge-graph-svg" viewBox="0 0 680 300" class="w-full h-auto min-w-[520px] select-none" role="img" aria-label="Interactive Concept Map">
+                  <!-- Dynamically populated via JS -->
+                </svg>
+              </div>
+              <div id="node-detail-box" class="mt-3 p-3.5 surface-primary border border-hairline text-xs text-body">
+                <strong class="text-strong uppercase tracking-caps text-[10px] block mb-1">NODE INSIGHT:</strong>
+                <span id="node-detail-text">Click any connected node in the diagram above to inspect its relationship and ask the AI tutor about it.</span>
+              </div>
+            </div>
+
+            <!-- Structured Pillars / Breakdown Cards -->
+            <div id="structured-pillars" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- ================================================================
+               TAB 02: HANDWRITTEN EDUCATIONAL NOTES & PDF EXPORT STUDIO
+               ================================================================ -->
+          <div id="panel-notes" role="tabpanel" class="hidden p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-hairline">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-caps text-muted">HANDWRITTEN STUDY ARTIFACT</span>
+                <h3 class="font-display font-bold text-xl text-strong">Personal Study Sheet &amp; PDF Generator</h3>
+              </div>
+
+              <!-- Handwriting & Paper Controls + PDF Download -->
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="setNoteFont('kalam')" id="font-btn-kalam"
+                  class="px-3 py-1.5 text-xs font-semibold border border-strong btn-primary">
+                  Kalam Script
+                </button>
+                <button onclick="setNoteFont('caveat')" id="font-btn-caveat"
+                  class="px-3 py-1.5 text-xs font-semibold border border-hairline text-strong">
+                  Caveat Script
+                </button>
+                <button onclick="togglePaperStyle()" id="paper-style-btn"
+                  class="px-3 py-1.5 text-xs font-semibold border border-hairline text-strong">
+                  Paper: Ruled
+                </button>
+                <button onclick="exportNotesToPDF()"
+                  class="btn-primary px-4 py-1.5 text-xs font-semibold uppercase tracking-caps flex items-center gap-1.5">
+                  <span>Export PDF</span>
+                  <span>↓</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Printable Handwritten Study Sheet -->
+            <div id="printable-notes-sheet" class="border border-strong p-6 sm:p-10 paper-ruled font-kalam transition-all">
+              <div class="flex flex-wrap items-baseline justify-between border-b-2 border-strong pb-3 mb-6">
+                <div>
+                  <span class="font-sans text-[10px] font-bold uppercase tracking-caps block">CAMPUS BRIDGE · STUDY ARCHIVE</span>
+                  <h4 id="notes-sheet-title" class="text-2xl sm:text-3xl font-bold mt-1">Quantum Entanglement</h4>
+                </div>
+                <div class="font-sans text-xs text-right">
+                  <span id="notes-sheet-date" class="block font-medium"></span>
+                  <span id="notes-sheet-lang" class="text-[10px] uppercase tracking-caps">Language: English</span>
+                </div>
+              </div>
+
+              <div id="handwritten-notes-body" contenteditable="true" aria-label="Editable Handwritten Study Notes"
+                class="text-xl sm:text-2xl space-y-4 focus:outline-none min-h-[280px]">
+                <!-- Populated dynamically with authentic handwritten study notes -->
+              </div>
+
+              <div class="mt-8 pt-4 border-t border-hairline font-sans text-[11px] flex items-center justify-between text-muted">
+                <span>Editable Sheet — Click anywhere on the lines above to add your own margin notes.</span>
+                <span>CAMPUS BRIDGE · EDUCATION WITHOUT BARRIERS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               TAB 03: INTERACTIVE EDUCATIONAL SIMULATIONS LAB
+               ================================================================ -->
+          <div id="panel-simulations" role="tabpanel" class="hidden p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-hairline">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-caps text-muted">INTERACTIVE PHYSICS &amp; ECONOMICS LAB</span>
+                <h3 class="font-display font-bold text-xl text-strong">Real-Time Parameter Simulations</h3>
+              </div>
+
+              <!-- Simulation Selector -->
+              <div class="flex items-center gap-2">
+                <label for="sim-selector" class="sr-only">Choose Simulation</label>
+                <select id="sim-selector" onchange="selectSimulation(this.value)"
+                  class="surface-primary border border-strong text-strong text-xs font-semibold px-3 py-2">
+                  <option value="projectile">01 · Projectile Motion &amp; Gravity</option>
+                  <option value="wave">02 · Wave Interference &amp; Frequency</option>
+                  <option value="pendulum">03 · Simple Harmonic Pendulum</option>
+                  <option value="market">04 · Supply &amp; Demand Equilibrium</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Monochrome Simulation Canvas Container -->
+            <div class="border border-strong surface-secondary p-4">
+              <div class="relative w-full h-[280px] sm:h-[320px] surface-primary border border-hairline overflow-hidden">
+                <canvas id="sim-canvas" class="w-full h-full block"></canvas>
+                <!-- Live Telemetry Overlay -->
+                <div id="sim-telemetry" class="absolute top-3 left-3 surface-primary border border-hairline px-3 py-2 text-[11px] font-mono text-strong space-y-0.5">
+                  <div>ANGLE: 45° | VELOCITY: 65 m/s</div>
+                  <div>RANGE: 431.1 m | MAX HEIGHT: 107.8 m</div>
+                </div>
+              </div>
+
+              <!-- Simulation Parameter Sliders -->
+              <div id="sim-controls" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 pt-4 border-t border-hairline">
+                <!-- Dynamically rendered controls per simulation -->
+              </div>
+
+              <div class="mt-4 pt-4 border-t border-hairline flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                  <button onclick="toggleSimPause()" id="sim-pause-btn" class="btn-primary px-4 py-2 text-xs font-semibold uppercase tracking-caps">
+                    Pause
+                  </button>
+                  <button onclick="resetSimulation()" class="btn-outline px-4 py-2 text-xs font-semibold uppercase tracking-caps">
+                    Reset
+                  </button>
+                </div>
+                <button onclick="askAIAboutSimulation()" class="text-xs font-semibold uppercase tracking-caps underline text-strong hover:opacity-75">
+                  Ask AI Tutor to Explain This State →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               TAB 04: ADAPTIVE INTERACTIVE ASSESSMENTS
+               ================================================================ -->
+          <div id="panel-quiz" role="tabpanel" class="hidden p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-hairline">
+              <div>
+                <span class="text-[10px] font-semibold uppercase tracking-caps text-muted">MASTERY VERIFICATION</span>
+                <h3 class="font-display font-bold text-xl text-strong">Adaptive Concept Assessment</h3>
+              </div>
+              <div class="flex items-center gap-3">
+                <span id="quiz-score-badge" class="text-xs font-bold uppercase tracking-caps px-3 py-1.5 border border-hairline text-strong">
+                  Score: 0 / 3
+                </span>
+                <button onclick="generateQuizForTopic()" class="btn-primary px-3.5 py-2 text-xs font-semibold uppercase tracking-caps">
+                  New Questions
+                </button>
+              </div>
+            </div>
+
+            <div id="quiz-container" class="space-y-6">
+              <!-- Quiz items dynamically populated -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         EDITORIAL ARCHITECTURE PILLARS (Jupiter Wine Minimalist Grid)
+         ======================================================================== -->
+    <section class="border-t border-hairline surface-secondary">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-16 lg:py-24">
+        <div class="max-w-2xl mb-12">
+          <span class="text-[11px] font-bold uppercase tracking-caps text-muted block mb-3">UNIVERSAL ACCESSIBILITY MANIFESTO</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-5xl text-strong tracking-editorial leading-tight">
+            Designed for the full spectrum of human capability.
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline">
+          <div class="p-8 border-r border-b border-hairline surface-primary">
+            <span class="font-display font-extrabold text-xs uppercase tracking-caps text-muted block mb-6">01 / VOICE-FIRST</span>
+            <h3 class="font-display font-bold text-xl text-strong mb-3">Natural Dialogue</h3>
+            <p class="text-sm text-body leading-relaxed">
+              Hands-free bidirectional voice conversations allow blind, low-vision, and motor-impaired learners to converse effortlessly with an infinitely patient AI mentor.
+            </p>
+          </div>
+
+          <div class="p-8 border-r border-b border-hairline surface-primary">
+            <span class="font-display font-extrabold text-xs uppercase tracking-caps text-muted block mb-6">02 / MULTILINGUAL</span>
+            <h3 class="font-display font-bold text-xl text-strong mb-3">Mother-Tongue Mastery</h3>
+            <p class="text-sm text-body leading-relaxed">
+              Switch seamlessly between English, Hindi, Kannada, Spanish, French, Arabic, and Japanese—with explanations, diagrams, and notes adapted natively.
+            </p>
+          </div>
+
+          <div class="p-8 border-r border-b border-hairline surface-primary">
+            <span class="font-display font-extrabold text-xs uppercase tracking-caps text-muted block mb-6">03 / COGNITIVE CLARITY</span>
+            <h3 class="font-display font-bold text-xl text-strong mb-3">Sensory Precision</h3>
+            <p class="text-sm text-body leading-relaxed">
+              Strict monochrome high-contrast optics eliminate chromatic fatigue, paired with dyslexia spacing, adjustable typography scale, and live visual captions.
+            </p>
+          </div>
+
+          <div class="p-8 border-r border-b border-hairline surface-primary">
+            <span class="font-display font-extrabold text-xs uppercase tracking-caps text-muted block mb-6">04 / TANGIBLE ARTIFACTS</span>
+            <h3 class="font-display font-bold text-xl text-strong mb-3">Notes, Labs &amp; PDFs</h3>
+            <p class="text-sm text-body leading-relaxed">
+              Every dialogue transforms into structured concept maps, interactive simulations, self-paced assessments, and printable handwritten study sheets.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       EDITORIAL FOOTER
+       ======================================================================== -->
+  <footer class="border-t border-strong surface-primary">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 py-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <div class="font-display font-extrabold text-xl tracking-editorial text-strong">CAMPUS BRIDGE</div>
+        <p class="text-xs text-muted mt-1">Education Without Barriers. · Every Learner. Every Language. Every Ability.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-xs uppercase tracking-caps text-muted">
+        <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="hover:text-strong">Back to Top ↑</button>
+        <button onclick="toggleA11yDrawer()" class="hover:text-strong">Accessibility Settings</button>
+        <button onclick="exportNotesToPDF()" class="hover:text-strong">Export Study PDF</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC: GEMINI API, VOICE ENGINE, SIMULATIONS & MULTILINGUAL
+       ======================================================================== -->
+  <script>
+    // ------------------------------------------------------------------------
+    // 1. GLOBAL APPLICATION STATE
+    // ------------------------------------------------------------------------
+    const apiKey = ""; // Runtime-provided Gemini API key
+    const GEMINI_MODEL = "gemini-3-flash-preview";
+
+    const state = {
+      topic: "Quantum Entanglement",
+      language: "en",
+      languageName: "English",
+      pedagogyLevel: "Beginner / Intuitive",
+      activeTab: "tutor",
+      chatHistory: [],
+      lastAIResponse: "",
+      isSpeaking: false,
+      isListening: false,
+      noteFont: "kalam",
+      paperStyle: "ruled",
+      a11y: {
+        inverted: false,
+        dyslexia: false,
+        scale: 1,
+        autoread: false,
+        captions: false,
+        motion: false
+      },
+      sim: {
+        type: "projectile",
+        paused: false,
+        time: 0,
+        params: {
+          angle: 45,
+          velocity: 65,
+          freq1: 3,
+          freq2: 3.5,
+          length: 140,
+          gravity: 9.8,
+          demandShift: 50,
+          supplyShift: 50
+        }
+      },
+      quiz: {
+        questions: [],
+        answers: {},
+        score: 0
+      }
+    };
+
+    // ------------------------------------------------------------------------
+    // 2. MULTILINGUAL UI TRANSLATIONS
+    // ------------------------------------------------------------------------
+    const translations = {
+      en: {
+        name: "English",
+        speechLang: "en-US",
+        tagline: "Education Without Barriers.",
+        nav_studio: "Learn Studio",
+        nav_voice: "Live Voice Tutor",
+        nav_sims: "Simulations & Visuals",
+        nav_notes: "Handwritten Notes & PDF",
+        nav_quiz: "Assessments",
+        accessibility: "Accessibility",
+        flow_banner: "OPEN CAMPUS BRIDGE → START A CONVERSATION → LEARN ANYTHING",
+        eyebrow: "AI-POWERED VOICE-FIRST LEARNING PLATFORM",
+        hero_title: "Every Learner.<br/>Every Language.<br/>Every Ability.",
+        hero_desc: "Campus Bridge dismantles linguistic, sensory, and cognitive barriers to world-class education. Speak naturally in your native tongue, explore interactive simulations, visualize knowledge graphs, and export handwritten study sheets.",
+        launcher_heading: "What do you want to master today?",
+        btn_start_learning: "Start Learning",
+        btn_voice_session: "Voice Session"
+      },
+      hi: {
+        name: "हिन्दी (Hindi)",
+        speechLang: "hi-IN",
+        tagline: "बिना किसी बाधा के शिक्षा।",
+        nav_studio: "लर्न स्टूडियो",
+        nav_voice: "वॉइस ट्यूटर",
+        nav_sims: "सिमुलेशन",
+        nav_notes: "हस्तलिखित नोट्स",
+        nav_quiz: "मूल्यांकन",
+        accessibility: "सुगम्यता",
+        flow_banner: "कैंपस ब्रिज खोलें → बातचीत शुरू करें → कुछ भी सीखें",
+        eyebrow: "एआई-संचालित वॉयस-फर्स्ट लर्निंग प्लेटफॉर्म",
+        hero_title: "हर शिक्षार्थी।<br/>हर भाषा।<br/>हर क्षमता।",
+        hero_desc: "कैंपस ब्रिज विश्व स्तरीय शिक्षा की भाषाई और संवेदी बाधाओं को समाप्त करता है। अपनी मातृभाषा में स्वाभाविक रूप से बात करें, सिमुलेशन देखें और हस्तलिखित नोट्स डाउनलोड करें।",
+        launcher_heading: "आज आप क्या सीखना चाहते हैं?",
+        btn_start_learning: "सीखना शुरू करें",
+        btn_voice_session: "वॉइस सत्र"
+      },
+      kn: {
+        name: "ಕನ್ನಡ (Kannada)",
+        speechLang: "kn-IN",
+        tagline: "ಅಡೆತಡೆಯಿಲ್ಲದ ಶಿಕ್ಷಣ.",
+        nav_studio: "ಕಲಿಕಾ ಸ್ಟುಡಿಯೋ",
+        nav_voice: "ಧ್ವನಿ ಬೋಧಕ",
+        nav_sims: "ಸಿಮ್ಯುಲೇಶನ್‌ಗಳು",
+        nav_notes: "ಕೈಬರಹದ ಟಿಪ್ಪಣಿಗಳು",
+        nav_quiz: "ಮೌಲ್ಯಮಾಪನ",
+        accessibility: "ಪ್ರವೇಶಸಾಧ್ಯತೆ",
+        flow_banner: "ಕ್ಯಾಂಪಸ್ ಬ್ರಿಡ್ಜ್ ತೆರೆಯಿರಿ → ಸಂಭಾಷಣೆ ಪ್ರಾರಂಭಿಸಿ → ಏನನ್ನಾದರೂ ಕಲಿಯಿರಿ",
+        eyebrow: "AI-ಚಾಲಿತ ಧ್ವನಿ-ಮೊದಲ ಕಲಿಕಾ ವೇದಿಕೆ",
+        hero_title: "ಪ್ರತಿ ಕಲಿಯುವವರು.<br/>ಪ್ರತಿ ಭಾಷೆ.<br/>ಪ್ರತಿ ಸಾಮರ್ಥ್ಯ.",
+        hero_desc: "ಕ್ಯಾಂಪಸ್ ಬ್ರಿಡ್ಜ್ ವಿಶ್ವ ದರ್ಜೆಯ ಶಿಕ್ಷಣಕ್ಕೆ ಇರುವ ಭಾಷಾ ಮತ್ತು ಸಂವೇದನಾ ಅಡೆತಡೆಗಳನ್ನು ನಿವಾರಿಸುತ್ತದೆ. ನಿಮ್ಮ ಮಾತೃಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಿ, ಸಂವಾದಾತ್ಮಕ ಸಿಮ್ಯುಲೇಶನ್‌ಗಳನ್ನು ಅನ್ವೇಷಿಸಿ.",
+        launcher_heading: "ಇಂದು ನೀವು ಏನನ್ನು ಕಲಿಯಲು ಬಯಸುತ್ತೀರಿ?",
+        btn_start_learning: "ಕಲಿಕೆ ಪ್ರಾರಂಭಿಸಿ",
+        btn_voice_session: "ಧ್ವನಿ ಸಂಭಾಷಣೆ"
+      },
+      es: {
+        name: "Español",
+        speechLang: "es-ES",
+        tagline: "Educación Sin Barreras.",
+        nav_studio: "Estudio",
+        nav_voice: "Tutor de Voz",
+        nav_sims: "Simulaciones",
+        nav_notes: "Notas y PDF",
+        nav_quiz: "Evaluaciones",
+        accessibility: "Accesibilidad",
+        flow_banner: "ABRE CAMPUS BRIDGE → INICIA UNA CONVERSACIÓN → APRENDE TODO",
+        eyebrow: "PLATAFORMA EDUCATIVA IMPULSADA POR IA Y VOZ",
+        hero_title: "Cada Estudiante.<br/>Cada Idioma.<br/>Cada Capacidad.",
+        hero_desc: "Campus Bridge elimina las barreras lingüísticas y sensoriales en la educación. Habla en tu idioma nativo, explora simulaciones interactivas y exporta apuntes manuscritos en PDF.",
+        launcher_heading: "¿Qué quieres dominar hoy?",
+        btn_start_learning: "Empezar a Aprender",
+        btn_voice_session: "Sesión de Voz"
+      },
+      fr: {
+        name: "Français",
+        speechLang: "fr-FR",
+        tagline: "L'Éducation Sans Barrières.",
+        nav_studio: "Studio",
+        nav_voice: "Tuteur Vocal",
+        nav_sims: "Simulations",
+        nav_notes: "Notes & PDF",
+        nav_quiz: "Évaluations",
+        accessibility: "Accessibilité",
+        flow_banner: "OUVREZ CAMPUS BRIDGE → PARLEZ → APPRENEZ TOUT",
+        eyebrow: "PLATEFORME ÉDUCATIVE VOCALE PROPULSÉE PAR L'IA",
+        hero_title: "Chaque Apprenant.<br/>Chaque Langue.<br/>Chaque Capacité.",
+        hero_desc: "Campus Bridge élimine les barrières linguistiques et sensorielles de l'éducation. Parlez naturellement dans votre langue et exportez des fiches d'étude manuscrites.",
+        launcher_heading: "Que souhaitez-vous apprendre aujourd'hui ?",
+        btn_start_learning: "Commencer",
+        btn_voice_session: "Session Vocale"
+      },
+      ar: {
+        name: "العربية (Arabic)",
+        speechLang: "ar-SA",
+        tagline: "تعليم بلا حواجز.",
+        nav_studio: "استوديو التعلم",
+        nav_voice: "المعلم الصوتي",
+        nav_sims: "المحاكاة",
+        nav_notes: "ملاحظات و PDF",
+        nav_quiz: "التقييمات",
+        accessibility: "إمكانية الوصول",
+        flow_banner: "افتح كامبوس بريدج ← ابدأ محادثة ← تعلم أي شيء",
+        eyebrow: "منصة تعليمية صوتية مدعومة بالذكاء الاصطناعي",
+        hero_title: "لكل متعلم.<br/>بكل لغة.<br/>لكل قدرة.",
+        hero_desc: "يزيل كامبوس بريدج الحواجز اللغوية والحسية أمام التعليم العالمي. تحدث بلغتك الأم واستكشف المحاكاة التفاعلية.",
+        launcher_heading: "ماذا تريد أن تتعلم اليوم؟",
+        btn_start_learning: "ابدأ التعلم",
+        btn_voice_session: "جلسة صوتية"
+      },
+      ja: {
+        name: "日本語 (Japanese)",
+        speechLang: "ja-JP",
+        tagline: "障壁のない教育を。",
+        nav_studio: "学習スタジオ",
+        nav_voice: "音声チューター",
+        nav_sims: "シミュレーション",
+        nav_notes: "手書きノート・PDF",
+        nav_quiz: "理解度テスト",
+        accessibility: "アクセシビリティ",
+        flow_banner: "CAMPUS BRIDGEを開く → 会話を始める → 何でも学ぶ",
+        eyebrow: "AI音声ファースト教育プラットフォーム",
+        hero_title: "すべての学習者に。<br/>すべての言語で。<br/>すべての能力に。",
+        hero_desc: "Campus Bridgeは言語や感覚の壁を取り除きます。母国語で自然に話し、インタラクティブなシミュレーションや手書き風ノートを活用しましょう。",
+        launcher_heading: "今日は何を学びますか？",
+        btn_start_learning: "学習を始める",
+        btn_voice_session: "音声セッション"
+      }
+    };
+
+    function changeLanguage(langCode) {
+      state.language = langCode;
+      const t = translations[langCode] || translations.en;
+      state.languageName = t.name;
+
+      document.documentElement.dir = langCode === "ar" ? "rtl" : "ltr";
+      document.getElementById("active-language-badge").textContent = `LANGUAGE: ${t.name.toUpperCase()}`;
+      document.getElementById("notes-sheet-lang").textContent = `Language: ${t.name}`;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) {
+          el.innerHTML = t[key];
+        }
+      });
+
+      if (recognition) {
+        recognition.lang = t.speechLang;
+      }
+
+      updateCaptionBanner(`Language switched to ${t.name}. AI Tutor will now teach in ${t.name}.`);
+      // Refresh topic synthesis in the newly chosen language
+      synthesizeTopicArtifacts(state.topic);
+    }
+
+    // ------------------------------------------------------------------------
+    // 3. UNIVERSAL ACCESSIBILITY ENGINE
+    // ------------------------------------------------------------------------
+    function toggleA11yDrawer() {
+      const drawer = document.getElementById("a11y-drawer");
+      const btn = document.getElementById("a11y-toggle-btn");
+      const isHidden = drawer.classList.contains("hidden");
+      drawer.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", String(isHidden));
+    }
+
+    function toggleA11y(feature) {
+      state.a11y[feature] = !state.a11y[feature];
+      const active = state.a11y[feature];
+
+      if (feature === "inverted") {
+        document.documentElement.classList.toggle("a11y-inverted", active);
+        highlightA11yBtn("btn-a11y-inverted", active);
+      } else if (feature === "dyslexia") {
+        document.documentElement.classList.toggle("a11y-dyslexia", active);
+        highlightA11yBtn("btn-a11y-dyslexia", active);
+      } else if (feature === "motion") {
+        document.documentElement.classList.toggle("a11y-reduced-motion", active);
+        highlightA11yBtn("btn-a11y-motion", active);
+      } else if (feature === "autoread") {
+        document.getElementById("status-autoread").textContent = active ? "ON" : "OFF";
+        highlightA11yBtn("btn-a11y-autoread", active);
+        if (active && state.lastAIResponse) speakText(state.lastAIResponse);
+      } else if (feature === "captions") {
+        const banner = document.getElementById("live-caption-banner");
+        banner.classList.toggle("hidden", !active);
+        highlightA11yBtn("btn-a11y-captions", active);
+      }
+    }
+
+    function highlightA11yBtn(btnId, active) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      if (active) {
+        btn.classList.add("border-strong", "border-2");
+      } else {
+        btn.classList.remove("border-strong", "border-2");
+      }
+    }
+
+    function setTextScale(scale) {
+      state.a11y.scale = scale;
+      document.documentElement.style.setProperty("--font-scale", scale);
+      [1, 1.15, 1.3].forEach(s => {
+        const el = document.getElementById(`scale-${s}`);
+        if (el) {
+          if (s === scale) {
+            el.className = "px-2 py-1 text-xs font-semibold border border-strong btn-primary";
+          } else {
+            el.className = "px-2 py-1 text-xs font-semibold border border-hairline text-strong";
+          }
+        }
+      });
+    }
+
+    function resetA11y() {
+      state.a11y = { inverted: false, dyslexia: false, scale: 1, autoread: false, captions: false, motion: false };
+      document.documentElement.classList.remove("a11y-inverted", "a11y-dyslexia", "a11y-reduced-motion");
+      document.getElementById("live-caption-banner").classList.add("hidden");
+      document.getElementById("status-autoread").textContent = "OFF";
+      ["btn-a11y-inverted", "btn-a11y-dyslexia", "btn-a11y-autoread", "btn-a11y-captions", "btn-a11y-motion"].forEach(id => highlightA11yBtn(id, false));
+      setTextScale(1);
+    }
+
+    function updateCaptionBanner(text) {
+      const captionTextEl = document.getElementById("live-caption-text");
+      if (captionTextEl) captionTextEl.textContent = text;
+    }
+
+    // ------------------------------------------------------------------------
+    // 4. REAL-TIME VOICE ENGINE (Web Speech API STT & TTS)
+    // ------------------------------------------------------------------------
+    let recognition = null;
+
+    function initSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) return null;
+
+      const rec = new SpeechRecognition();
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.lang = (translations[state.language] || translations.en).speechLang;
+
+      rec.onstart = () => {
+        state.isListening = true;
+        document.getElementById("voice-status-label").textContent = "Listening...";
+        document.getElementById("voice-waveform").classList.remove("hidden");
+        document.getElementById("voice-waveform").classList.add("flex");
+        document.getElementById("voice-interim-text").textContent = "Speak clearly into your microphone...";
+        updateCaptionBanner("Listening for your voice...");
+      };
+
+      rec.onresult = (event) => {
+        let interim = "";
+        let finalTranscript = "";
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interim += event.results[i][0].transcript;
+          }
+        }
+        if (interim) {
+          document.getElementById("voice-interim-text").textContent = interim;
+          updateCaptionBanner(`You: ${interim}`);
+        }
+        if (finalTranscript) {
+          document.getElementById("voice-interim-text").textContent = finalTranscript;
+          updateCaptionBanner(`You: ${finalTranscript}`);
+          sendUserMessage(finalTranscript, true);
+        }
+      };
+
+      rec.onerror = (event) => {
+        state.isListening = false;
+        resetVoiceUI("Voice standby (click mic)");
+        document.getElementById("voice-interim-text").textContent = `Mic note: ${event.error}. You can also type below.`;
+      };
+
+      rec.onend = () => {
+        state.isListening = false;
+        resetVoiceUI("Voice Tutor Standby");
+      };
+
+      return rec;
+    }
+
+    function resetVoiceUI(label) {
+      document.getElementById("voice-status-label").textContent = label;
+      document.getElementById("voice-waveform").classList.add("hidden");
+      document.getElementById("voice-waveform").classList.remove("flex");
+    }
+
+    function toggleVoiceRecognition() {
+      if (!recognition) {
+        recognition = initSpeechRecognition();
+      }
+      if (!recognition) {
+        appendChatMessage("ai", "Your browser does not support native Speech Recognition. Please type your question in the box below—voice playback (TTS) is still active!");
+        return;
+      }
+      if (state.isListening) {
+        recognition.stop();
+      } else {
+        stopSpeaking();
+        recognition.lang = (translations[state.language] || translations.en).speechLang;
+        try {
+          recognition.start();
+        } catch (e) {
+          console.warn(e);
+        }
+      }
+    }
+
+    function activateVoiceImmediately() {
+      document.getElementById("learning-studio").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => {
+        toggleVoiceRecognition();
+      }, 350);
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const cleanText = text.replace(/[*#_`]/g, "");
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = (translations[state.language] || translations.en).speechLang;
+      utterance.rate = parseFloat(document.getElementById("voice-rate").value || "1");
+      utterance.onstart = () => {
+        state.isSpeaking = true;
+        document.getElementById("voice-status-label").textContent = "Tutor Speaking...";
+      };
+      utterance.onend = () => {
+        state.isSpeaking = false;
+        document.getElementById("voice-status-label").textContent = "Voice Tutor Standby";
+      };
+      window.speechSynthesis.speak(utterance);
+      updateCaptionBanner(`AI Tutor: ${cleanText}`);
+    }
+
+    function speakLastResponse() {
+      if (state.lastAIResponse) {
+        speakText(state.lastAIResponse);
+      }
+    }
+
+    function stopSpeaking() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      state.isSpeaking = false;
+      document.getElementById("voice-status-label").textContent = "Voice Tutor Standby";
+    }
+
+    // ------------------------------------------------------------------------
+    // 5. GEMINI API INTEGRATION (With Exponential Backoff & Graceful Fallback)
+    // ------------------------------------------------------------------------
+    async function callGeminiAPI(promptText, systemInstructionText, jsonSchema = null) {
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
+      
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        systemInstruction: {
+          parts: [{ text: systemInstructionText }]
+        }
+      };
+
+      if (jsonSchema) {
+        payload.generationConfig = {
+          responseMimeType: "application/json",
+          responseSchema: jsonSchema
+        };
+      }
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const data = await response.json();
+          const candidateText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (candidateText) {
+            return candidateText;
+          }
+          throw new Error("Empty candidate response");
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(res => setTimeout(res, delays[attempt]));
+          } else {
+            return null;
+          }
+        }
+      }
+      return null;
+    }
+
+    // ------------------------------------------------------------------------
+    // 6. TOPIC LAUNCHING, CHAT CONVERSATION & MULTI-MODAL SYNTHESIS
+    // ------------------------------------------------------------------------
+    function handleHeroLaunch(e) {
+      e.preventDefault();
+      const input = document.getElementById("hero-topic-input").value.trim();
+      if (!input) {
+        launchTopic(state.topic);
+        return;
+      }
+      launchTopic(input);
+    }
+
+    function launchTopic(topicName) {
+      state.topic = topicName;
+      document.getElementById("studio-current-topic").textContent = topicName;
+      document.getElementById("notes-sheet-title").textContent = topicName;
+      document.getElementById("learning-studio").scrollIntoView({ behavior: "smooth" });
+
+      // Auto-select relevant simulation if topic matches
+      const lower = topicName.toLowerCase();
+      if (lower.includes("wave") || lower.includes("quantum") || lower.includes("sound") || lower.includes("light")) {
+        document.getElementById("sim-selector").value = "wave";
+        selectSimulation("wave");
+      } else if (lower.includes("pendulum") || lower.includes("harmonic") || lower.includes("clock")) {
+        document.getElementById("sim-selector").value = "pendulum";
+        selectSimulation("pendulum");
+      } else if (lower.includes("econom") || lower.includes("supply") || lower.includes("market") || lower.includes("constitution")) {
+        document.getElementById("sim-selector").value = "market";
+        selectSimulation("market");
+      } else {
+        document.getElementById("sim-selector").value = "projectile";
+        selectSimulation("projectile");
+      }
+
+      sendUserMessage(`Teach me about "${topicName}" clearly at a ${state.pedagogyLevel} level.`, false);
+      synthesizeTopicArtifacts(topicName);
+    }
+
+    function updatePedagogyLevel(level) {
+      state.pedagogyLevel = level;
+      sendUserMessage(`Adjust your explanation of "${state.topic}" to a ${level} level.`, false);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      sendUserMessage(text, false);
+    }
+
+    function appendChatMessage(sender, text) {
+      const container = document.getElementById("chat-messages");
+      const wrapper = document.createElement("div");
+
+      if (sender === "user") {
+        wrapper.className = "surface-secondary border border-hairline p-3.5 ml-6";
+        wrapper.innerHTML = `
+          <div class="flex items-center justify-between text-[10px] uppercase tracking-caps text-muted mb-1">
+            <span class="font-bold text-strong">LEARNER</span>
+            <span>${state.languageName}</span>
+          </div>
+          <p class="text-sm text-strong leading-relaxed">${escapeHTML(text)}</p>
+        `;
+      } else {
+        wrapper.className = "border-l-2 border-strong pl-4 py-1 mr-2";
+        wrapper.innerHTML = `
+          <div class="flex items-center justify-between text-[10px] uppercase tracking-caps text-muted mb-1.5">
+            <span class="font-bold text-strong">CAMPUS BRIDGE AI</span>
+            <span>${state.pedagogyLevel}</span>
+          </div>
+          <div class="text-sm text-body leading-relaxed space-y-2">${formatAIText(text)}</div>
+        `;
+      }
+
+      container.appendChild(wrapper);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    async function sendUserMessage(userText, triggeredByVoice = false) {
+      appendChatMessage("user", userText);
+      state.chatHistory.push({ role: "user", text: userText });
+
+      // Loading indicator
+      const container = document.getElementById("chat-messages");
+      const loadingId = "loading-" + Date.now();
+      const loadingEl = document.createElement("div");
+      loadingEl.id = loadingId;
+      loadingEl.className = "border-l-2 border-hairline pl-4 py-2 text-xs uppercase tracking-caps text-muted";
+      loadingEl.textContent = "Synthesizing adaptive explanation...";
+      container.appendChild(loadingEl);
+      container.scrollTop = container.scrollHeight;
+
+      const sysInstruction = `You are CAMPUS BRIDGE, an empathetic, extraordinarily clear, Socratic AI educator.
+Rules:
+1. Respond strictly in ${state.languageName} (language code: ${state.language}).
+2. Tailor your explanation to the "${state.pedagogyLevel}" level.
+3. Keep responses concise (2-3 crisp paragraphs or bullet points), accessible, encouraging, and end with one thoughtful check-for-understanding question.
+4. Do not use emojis; maintain an editorial, dignified academic tone.`;
+
+      const contextPrompt = `Current Topic: ${state.topic}\nRecent Dialogue:\n${state.chatHistory.slice(-4).map(m => `${m.role}: ${m.text}`).join("\n")}\n\nRespond to the learner's latest message.`;
+
+      let aiReply = await callGeminiAPI(contextPrompt, sysInstruction);
+
+      if (!aiReply) {
+        aiReply = generateOfflineFallbackTutorResponse(state.topic, userText);
+      }
+
+      const existingLoader = document.getElementById(loadingId);
+      if (existingLoader) existingLoader.remove();
+
+      state.lastAIResponse = aiReply;
+      state.chatHistory.push({ role: "ai", text: aiReply });
+      appendChatMessage("ai", aiReply);
+      updateCaptionBanner(`AI Tutor: ${aiReply.slice(0, 180)}...`);
+
+      if (triggeredByVoice || state.a11y.autoread) {
+        speakText(aiReply);
+      }
+    }
+
+    function generateOfflineFallbackTutorResponse(topic, userText) {
+      return `Let us examine **${topic}** through a clear lens.\n\nAt its core, ${topic} is governed by foundational relationships between cause, structure, and observable behavior. When we isolate the primary variables, complex systems become intuitive and predictable.\n\nWould you like to inspect the interactive **Knowledge Map** on the right, or test your intuition in the **Simulations** tab?`;
+    }
+
+    // ------------------------------------------------------------------------
+    // 7. MULTI-MODAL ARTIFACT SYNTHESIS (Knowledge Map, Handwritten Notes, Quiz)
+    // ------------------------------------------------------------------------
+    async function synthesizeTopicArtifacts(topic) {
+      // Set immediate structured default while AI generates tailored content
+      const defaultArtifacts = getFallbackArtifacts(topic);
+      renderKnowledgeGraph(defaultArtifacts.graph);
+      renderStructuredPillars(defaultArtifacts.pillars);
+      renderHandwrittenNotes(defaultArtifacts.notes);
+      renderQuizItems(defaultArtifacts.quiz);
+
+      const schema = {
+        type: "OBJECT",
+        properties: {
+          centerLabel: { type: "STRING" },
+          nodes: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                label: { type: "STRING" },
+                relation: { type: "STRING" },
+                detail: { type: "STRING" }
+              },
+              required: ["label", "relation", "detail"]
+            }
+          },
+          pillars: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                step: { type: "STRING" },
+                title: { type: "STRING" },
+                summary: { type: "STRING" }
+              },
+              required: ["step", "title", "summary"]
+            }
+          },
+          handwrittenNotes: {
+            type: "ARRAY",
+            items: { type: "STRING" }
+          },
+          quiz: {
+            type: "ARRAY",
+            items: {
+              type: "OBJECT",
+              properties: {
+                question: { type: "STRING" },
+                options: { type: "ARRAY", items: { type: "STRING" } },
+                correctIndex: { type: "INTEGER" },
+                explanation: { type: "STRING" }
+              },
+              required: ["question", "options", "correctIndex", "explanation"]
+            }
+          }
+        },
+        required: ["centerLabel", "nodes", "pillars", "handwrittenNotes", "quiz"]
+      };
+
+      const prompt = `Generate complete educational study artifacts for the topic: "${topic}" in language: ${state.languageName} at level: ${state.pedagogyLevel}.
+Provide:
+- centerLabel: short title (max 24 chars)
+- nodes: 4 connected concept nodes with label (max 20 chars), relation (max 14 chars), and detail (1-2 clear sentences)
+- pillars: 3 key conceptual pillars with step ("01", "02", "03"), title, and summary
+- handwrittenNotes: 5 clear, memorable study bullet notes written like a top student's personal notebook
+- quiz: 3 multiple-choice questions (4 options each, 0-based correctIndex, and clear explanation)`;
+
+      const rawJson = await callGeminiAPI(prompt, `You are an academic curriculum architect writing strictly in ${state.languageName}.`, schema);
+      if (rawJson) {
+        try {
+          const parsed = JSON.parse(rawJson);
+          if (parsed.nodes && parsed.nodes.length >= 4) {
+            renderKnowledgeGraph({ center: parsed.centerLabel || topic, nodes: parsed.nodes.slice(0, 4) });
+          }
+          if (parsed.pillars && parsed.pillars.length >= 3) {
+            renderStructuredPillars(parsed.pillars.slice(0, 3));
+          }
+          if (parsed.handwrittenNotes && parsed.handwrittenNotes.length > 0) {
+            renderHandwrittenNotes(parsed.handwrittenNotes);
+          }
+          if (parsed.quiz && parsed.quiz.length >= 3) {
+            renderQuizItems(parsed.quiz.slice(0, 3));
+          }
+        } catch (e) {
+          console.warn("JSON parse fallback used");
+        }
+      }
+    }
+
+    function regenerateCurrentTopicContent() {
+      synthesizeTopicArtifacts(state.topic);
+    }
+
+    function getFallbackArtifacts(topic) {
+      return {
+        graph: {
+          center: topic.slice(0, 22),
+          nodes: [
+            { label: "Core Principle", relation: "FOUNDATION", detail: `The fundamental law or definition governing ${topic}.` },
+            { label: "Key Mechanism", relation: "PROCESS", detail: `How energy, information, or logic flows inside ${topic}.` },
+            { label: "Real Application", relation: "PRACTICE", detail: `Where ${topic} is observed in modern science, society, or engineering.` },
+            { label: "Boundary Case", relation: "EDGE LIMIT", detail: `What happens when parameters in ${topic} reach extreme thresholds.` }
+          ]
+        },
+        pillars: [
+          { step: "01", title: "First Principles", summary: `Every aspect of ${topic} builds from clear, testable axioms rather than memorization.` },
+          { step: "02", title: "Dynamic Interaction", summary: `Observe how changing one variable cascades across the entire system in real time.` },
+          { step: "03", title: "Practical Synthesis", summary: `Apply ${topic} to solve unfamiliar problems across disciplines.` }
+        ],
+        notes: [
+          `1. Core Definition: ${topic} describes how interconnected elements behave as a unified system.`,
+          `2. Key Insight: Always identify the invariant quantity first before analyzing change.`,
+          `3. Analogy: Think of it like a balanced bridge—tension on one side distributes across every support.`,
+          `4. Common Pitfall: Do not confuse correlation between variables with direct causal mechanism.`,
+          `5. Summary Rule: Master the simplest case first, then scale complexity step by step.`
+        ],
+        quiz: [
+          {
+            question: `What is the most effective first step when analyzing ${topic}?`,
+            options: [
+              "Memorize isolated formulas without context",
+              "Identify the core principle and primary variables",
+              "Ignore boundary conditions completely",
+              "Assume all systems are static"
+            ],
+            correctIndex: 1,
+            explanation: "Identifying the foundational principle and governing variables builds durable intuition."
+          },
+          {
+            question: `How does changing a primary parameter affect a system in ${topic}?`,
+            options: [
+              "It produces a proportional or predictable shift in dependent outcomes",
+              "It has zero effect on system equilibrium",
+              "It permanently invalidates conservation laws",
+              "It only matters in theoretical textbooks"
+            ],
+            correctIndex: 0,
+            explanation: "Systems respond systematically when key governing parameters are adjusted."
+          },
+          {
+            question: `Why are visual concept maps paired with voice explanations in Campus Bridge?`,
+            options: [
+              "To add decorative clutter",
+              "To reinforce dual-coding across auditory and spatial memory pathways",
+              "To replace critical thinking",
+              "To restrict access to one learning style"
+            ],
+            correctIndex: 1,
+            explanation: "Combining spatial structure with verbal narrative strengthens comprehension for diverse learners."
+          }
+        ]
+      };
+    }
+
+    // ------------------------------------------------------------------------
+    // 8. INTERACTIVE MONOCHROME KNOWLEDGE VISUALIZATION (SVG)
+    // ------------------------------------------------------------------------
+    function renderKnowledgeGraph(graphData) {
+      const svg = document.getElementById("knowledge-graph-svg");
+      const isInverted = state.a11y.inverted;
+      const strokeMain = isInverted ? "#FFFFFF" : "#000000";
+      const strokeMuted = "#858585";
+      const fillBg = isInverted ? "#000000" : "#FFFFFF";
+      const fillCenter = isInverted ? "#FFFFFF" : "#000000";
+      const textCenter = isInverted ? "#000000" : "#FFFFFF";
+
+      const coords = [
+        { x: 120, y: 65, lx: 220, ly: 105 },
+        { x: 560, y: 65, lx: 460, ly: 105 },
+        { x: 120, y: 235, lx: 220, ly: 195 },
+        { x: 560, y: 235, lx: 460, ly: 195 }
+      ];
+
+      let svgHTML = ``;
+
+      // Connector lines & relation badges
+      graphData.nodes.forEach((node, idx) => {
+        const c = coords[idx];
+        svgHTML += `
+          <line x1="340" y1="150" x2="${c.x}" y2="${c.y}" stroke="${strokeMuted}" stroke-width="1.5" stroke-dasharray="4 3" />
+          <rect x="${c.lx - 44}" y="${c.ly - 10}" width="88" height="20" fill="${fillBg}" stroke="${strokeMuted}" stroke-width="1" />
+          <text x="${c.lx}" y="${c.ly + 3}" text-anchor="middle" fill="${strokeMuted}" font-family="Inter, sans-serif" font-size="9" font-weight="700" letter-spacing="1">
+            ${escapeHTML(node.relation.toUpperCase())}
+          </text>
+        `;
+      });
+
+      // Outer clickable nodes
+      graphData.nodes.forEach((node, idx) => {
+        const c = coords[idx];
+        svgHTML += `
+          <g class="cursor-pointer group" onclick="inspectGraphNode(${idx})">
+            <rect x="${c.x - 95}" y="${c.y - 26}" width="190" height="52" fill="${fillBg}" stroke="${strokeMain}" stroke-width="1.5" />
+            <text x="${c.x}" y="${c.y + 4}" text-anchor="middle" fill="${strokeMain}" font-family="Manrope, sans-serif" font-size="13" font-weight="700">
+              ${escapeHTML(node.label)}
+            </text>
+          </g>
+        `;
+      });
+
+      // Center Core Node
+      svgHTML += `
+        <g class="cursor-pointer" onclick="inspectGraphCenter()">
+          <rect x="235" y="118" width="210" height="64" fill="${fillCenter}" stroke="${strokeMain}" stroke-width="2" />
+          <text x="340" y="146" text-anchor="middle" fill="${textCenter}" font-family="Inter, sans-serif" font-size="9" font-weight="600" letter-spacing="1.5">
+            CORE CONCEPT
+          </text>
+          <text x="340" y="164" text-anchor="middle" fill="${textCenter}" font-family="Manrope, sans-serif" font-size="14" font-weight="800">
+            ${escapeHTML(graphData.center)}
+          </text>
+        </g>
+      `;
+
+      svg.innerHTML = svgHTML;
+      window.__currentGraphData = graphData;
+    }
+
+    function inspectGraphNode(idx) {
+      const data = window.__currentGraphData;
+      if (!data || !data.nodes[idx]) return;
+      const node = data.nodes[idx];
+      document.getElementById("selected-node-badge").textContent = `Selected: ${node.label}`;
+      document.getElementById("node-detail-text").innerHTML = `<strong>${escapeHTML(node.label)} (${escapeHTML(node.relation)}):</strong> ${escapeHTML(node.detail)} <button onclick="sendUserMessage('Tell me more about ${escapeHTML(node.label)} in the context of ${escapeHTML(state.topic)}.')" class="underline font-semibold ml-2">Ask Tutor →</button>`;
+    }
+
+    function inspectGraphCenter() {
+      document.getElementById("selected-node-badge").textContent = "Core Concept Selected";
+      document.getElementById("node-detail-text").textContent = `Core focus: ${state.topic}. Click any of the four surrounding nodes to inspect its specific mechanism and relationship.`;
+    }
+
+    function renderStructuredPillars(pillars) {
+      const container = document.getElementById("structured-pillars");
+      container.innerHTML = pillars.map(p => `
+        <div class="border border-hairline surface-secondary p-5 flex flex-col justify-between">
+          <div>
+            <span class="font-display font-extrabold text-xs uppercase tracking-caps text-muted block mb-2">PILLAR ${escapeHTML(p.step)}</span>
+            <h4 class="font-display font-bold text-base text-strong mb-2">${escapeHTML(p.title)}</h4>
+            <p class="text-xs text-body leading-relaxed">${escapeHTML(p.summary)}</p>
+          </div>
+          <button onclick="sendUserMessage('Elaborate on Pillar ${escapeHTML(p.step)}: ${escapeHTML(p.title)}')"
+            class="mt-4 pt-3 border-t border-hairline text-left text-[11px] font-semibold uppercase tracking-caps text-strong hover:underline">
+            Explore Pillar →
+          </button>
+        </div>
+      `).join("");
+    }
+
+    // ------------------------------------------------------------------------
+    // 9. HANDWRITTEN STUDY NOTES & PDF EXPORT STUDIO
+    // ------------------------------------------------------------------------
+    function renderHandwrittenNotes(notesArray) {
+      const body = document.getElementById("handwritten-notes-body");
+      const now = new Date();
+      document.getElementById("notes-sheet-date").textContent = now.toLocaleDateString(undefined, {
+        year: "numeric", month: "short", day: "numeric"
+      });
+      body.innerHTML = notesArray.map(line => `<p>• ${escapeHTML(line.replace(/^\d+\.\s*/, ""))}</p>`).join("");
+    }
+
+    function setNoteFont(fontName) {
+      state.noteFont = fontName;
+      const sheet = document.getElementById("printable-notes-sheet");
+      sheet.classList.remove("font-kalam", "font-caveat");
+      sheet.classList.add(fontName === "caveat" ? "font-caveat" : "font-kalam");
+
+      const kalamBtn = document.getElementById("font-btn-kalam");
+      const caveatBtn = document.getElementById("font-btn-caveat");
+      if (fontName === "kalam") {
+        kalamBtn.className = "px-3 py-1.5 text-xs font-semibold border border-strong btn-primary";
+        caveatBtn.className = "px-3 py-1.5 text-xs font-semibold border border-hairline text-strong";
+      } else {
+        caveatBtn.className = "px-3 py-1.5 text-xs font-semibold border border-strong btn-primary";
+        kalamBtn.className = "px-3 py-1.5 text-xs font-semibold border border-hairline text-strong";
+      }
+    }
+
+    function togglePaperStyle() {
+      const sheet = document.getElementById("printable-notes-sheet");
+      const btn = document.getElementById("paper-style-btn");
+      if (state.paperStyle === "ruled") {
+        state.paperStyle = "grid";
+        sheet.classList.remove("paper-ruled");
+        sheet.classList.add("paper-grid");
+        btn.textContent = "Paper: Dot Grid";
+      } else {
+        state.paperStyle = "ruled";
+        sheet.classList.remove("paper-grid");
+        sheet.classList.add("paper-ruled");
+        btn.textContent = "Paper: Ruled";
+      }
+    }
+
+    function exportNotesToPDF() {
+      switchStudioTab("notes");
+      setTimeout(() => {
+        window.print();
+      }, 200);
+    }
+
+    // ------------------------------------------------------------------------
+    // 10. INTERACTIVE EDUCATIONAL SIMULATIONS (Strict Monochrome Canvas)
+    // ------------------------------------------------------------------------
+    let simAnimId = null;
+
+    function selectSimulation(type) {
+      state.sim.type = type;
+      state.sim.time = 0;
+      renderSimControls();
+    }
+
+    function renderSimControls() {
+      const controls = document.getElementById("sim-controls");
+      const p = state.sim.params;
+      const t = state.sim.type;
+
+      if (t === "projectile") {
+        controls.innerHTML = `
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-strong mb-1.5">
+              <span>Launch Angle (θ)</span>
+              <span id="val-angle">${p.angle}°</span>
+            </div>
+            <input type="range" min="15" max="80" value="${p.angle}" oninput="updateSimParam('angle', this.value, '°')">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-strong mb-1.5">
+              <span>Initial Velocity (v₀)</span>
+              <span id="val-velocity">${p.velocity} m/s</span>
+            </div>
+            <input type="range" min="30" max="95" value="${p.velocity}" oninput="updateSimParam('velocity', this.value, ' m/s')">
+          </div>
+        `;
+      } else if (t === "wave") {
+        controls.innerHTML = `
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-strong mb-1.5">
+              <span>Wave A Frequency</span>
+              <span id="val-freq1">${p.freq1} Hz</span>
+            </div>
+            <input type="range" min="1" max="8" step="0.5" value="${p.freq1}" oninput="updateSimParam('freq1', this.value, ' Hz')">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-strong mb-1.5">
+              <span>Wave B Frequency</span>
+              <span id="val-freq2">${p.freq2} Hz</span>
+            </div>
+            <input type="range" min="1" max="8" step="0.5" value="${p.freq2}" oninput="updateSimParam('freq2', this.value, ' Hz')">
+          </div>
+        `;
+      } else if (t === "pendulum") {
+        controls.innerHTML = `
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-strong mb-1.5">
+              <span>Rod Length (L)</span>
+              <span id="val-length">${p.length} cm</span>
+            </div>
+            <input type="range" min="70" max="200" value="${p.length}" oninput="updateSimParam('length', this.value, ' cm')">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-strong mb-1.5">
+              <span>Gravity (g)</span>
+              <span id="val-gravity">${p.gravity} m/s²</span>
+            </div>
+            <input type="range" min="1.6" max="24.8" step="0.2" value="${p.gravity}" oninput="updateSimParam('gravity', this.value, ' m/s²')">
+          </div>
+        `;
+      } else if (t === "market") {
+        controls.innerHTML = `
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-strong mb-1.5">
+              <span>Consumer Demand Index</span>
+              <span id="val-demandShift">${p.demandShift}%</span>
+            </div>
+            <input type="range" min="20" max="85" value="${p.demandShift}" oninput="updateSimParam('demandShift', this.value, '%')">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-strong mb-1.5">
+              <span>Producer Supply Index</span>
+              <span id="val-supplyShift">${p.supplyShift}%</span>
+            </div>
+            <input type="range" min="20" max="85" value="${p.supplyShift}" oninput="updateSimParam('supplyShift', this.value, '%')">
+          </div>
+        `;
+      }
+    }
+
+    function updateSimParam(key, val, suffix) {
+      state.sim.params[key] = parseFloat(val);
+      const label = document.getElementById(`val-${key}`);
+      if (label) label.textContent = `${val}${suffix}`;
+    }
+
+    function toggleSimPause() {
+      state.sim.paused = !state.sim.paused;
+      document.getElementById("sim-pause-btn").textContent = state.sim.paused ? "Resume" : "Pause";
+    }
+
+    function resetSimulation() {
+      state.sim.time = 0;
+      state.sim.paused = false;
+      document.getElementById("sim-pause-btn").textContent = "Pause";
+    }
+
+    function askAIAboutSimulation() {
+      const telemetry = document.getElementById("sim-telemetry").innerText.replace(/\n/g, " | ");
+      sendUserMessage(`I am running the ${state.sim.type.toUpperCase()} simulation with telemetry: [${telemetry}]. Explain the underlying mathematical and physical relationships I am observing.`, false);
+    }
+
+    function startSimulationLoop() {
+      const canvas = document.getElementById("sim-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width * window.devicePixelRatio;
+        canvas.height = rect.height * window.devicePixelRatio;
+        ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      }
+
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas);
+
+      function frame() {
+        const w = canvas.width / window.devicePixelRatio;
+        const h = canvas.height / window.devicePixelRatio;
+        const isInv = state.a11y.inverted;
+        const fg = isInv ? "#FFFFFF" : "#000000";
+        const gridColor = isInv ? "#222222" : "#EAEAEA";
+        const muted = "#858585";
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Subtle architectural grid
+        ctx.strokeStyle = gridColor;
+        ctx.lineWidth = 1;
+        for (let x = 0; x < w; x += 32) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y < h; y += 32) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        if (!state.sim.paused) {
+          state.sim.time += 0.03;
+        }
+
+        const t = state.sim.time;
+        const p = state.sim.params;
+        const telEl = document.getElementById("sim-telemetry");
+
+        if (state.sim.type === "projectile") {
+          const rad = (p.angle * Math.PI) / 180;
+          const v0 = p.velocity;
+          const g = 9.8;
+          const totalTime = (2 * v0 * Math.sin(rad)) / g;
+          const range = (v0 * v0 * Math.sin(2 * rad)) / g;
+          const maxH = (v0 * v0 * Math.pow(Math.sin(rad), 2)) / (2 * g);
+          const scale = Math.min((w - 80) / 920, (h - 90) / 460);
+
+          const startX = 40;
+          const groundY = h - 30;
+
+          // Ground line
+          ctx.strokeStyle = fg;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(w - 20, groundY); ctx.stroke();
+
+          // Trajectory arc
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = muted;
+          ctx.beginPath();
+          for (let simT = 0; simT <= totalTime; simT += 0.08) {
+            const px = startX + v0 * Math.cos(rad) * simT * scale;
+            const py = groundY - (v0 * Math.sin(rad) * simT - 0.5 * g * simT * simT) * scale;
+            if (simT === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Active projectile
+          const curT = (t * 2.2) % totalTime;
+          const bx = startX + v0 * Math.cos(rad) * curT * scale;
+          const by = groundY - (v0 * Math.sin(rad) * curT - 0.5 * g * curT * curT) * scale;
+
+          ctx.fillStyle = fg;
+          ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill();
+
+          telEl.innerHTML = `<div>ANGLE: ${p.angle}° | VELOCITY: ${v0} m/s</div><div>RANGE: ${range.toFixed(1)} m | MAX HEIGHT: ${maxH.toFixed(1)} m</div>`;
+
+        } else if (state.sim.type === "wave") {
+          const midY = h * 0.55;
+          // Component Waves (dashed)
+          ctx.strokeStyle = muted;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          for (let x = 20; x < w - 20; x += 3) {
+            const y = midY + Math.sin(x * 0.02 * p.freq1 - t * 3) * 28;
+            if (x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Superposition Resultant Wave (solid bold)
+          ctx.strokeStyle = fg;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          for (let x = 20; x < w - 20; x += 2) {
+            const y1 = Math.sin(x * 0.02 * p.freq1 - t * 3) * 32;
+            const y2 = Math.sin(x * 0.02 * p.freq2 - t * 3) * 32;
+            const y = midY + y1 + y2;
+            if (x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+
+          const beatFreq = Math.abs(p.freq1 - p.freq2).toFixed(1);
+          telEl.innerHTML = `<div>f₁: ${p.freq1} Hz | f₂: ${p.freq2} Hz</div><div>BEAT FREQUENCY |f₁ - f₂|: ${beatFreq} Hz</div>`;
+
+        } else if (state.sim.type === "pendulum") {
+          const pivotX = w / 2;
+          const pivotY = 42;
+          const omega = Math.sqrt(p.gravity / (p.length / 100));
+          const maxTheta = 0.55;
+          const theta = maxTheta * Math.cos(omega * t);
+          const bobX = pivotX + p.length * Math.sin(theta);
+          const bobY = pivotY + p.length * Math.cos(theta);
+
+          ctx.strokeStyle = fg;
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(pivotX - 30, pivotY); ctx.lineTo(pivotX + 30, pivotY); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(pivotX, pivotY); ctx.lineTo(bobX, bobY); ctx.stroke();
+
+          ctx.fillStyle = fg;
+          ctx.beginPath(); ctx.arc(bobX, bobY, 13, 0, Math.PI * 2); ctx.fill();
+
+          const period = (2 * Math.PI * Math.sqrt((p.length / 100) / p.gravity)).toFixed(2);
+          telEl.innerHTML = `<div>LENGTH: ${p.length} cm | GRAVITY: ${p.gravity} m/s²</div><div>PERIOD (T): ${period} s</div>`;
+
+        } else if (state.sim.type === "market") {
+          const padL = 60, padR = w - 40, padT = 50, padB = h - 35;
+          // Axes
+          ctx.strokeStyle = fg;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(padL, padT); ctx.lineTo(padL, padB); ctx.lineTo(padR, padB);
+          ctx.stroke();
+
+          const dOffset = (p.demandShift - 50) * 1.4;
+          const sOffset = (p.supplyShift - 50) * 1.4;
+
+          // Demand Curve (downward sloping)
+          ctx.strokeStyle = fg;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(padL + 20, padT + 20 - dOffset);
+          ctx.lineTo(padR - 20, padB - 20 - dOffset);
+          ctx.stroke();
+
+          // Supply Curve (upward sloping)
+          ctx.strokeStyle = muted;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(padL + 20, padB - 20 + sOffset);
+          ctx.lineTo(padR - 20, padT + 20 + sOffset);
+          ctx.stroke();
+
+          // Equilibrium point
+          const eqX = (padL + padR) / 2 + (dOffset + sOffset) * 0.45;
+          const eqY = (padT + padB) / 2 - (dOffset - sOffset) * 0.45;
+
+          ctx.fillStyle = fg;
+          ctx.beginPath(); ctx.arc(eqX, eqY, 6, 0, Math.PI * 2); ctx.fill();
+
+          const eqPrice = Math.max(10, Math.round(50 + (p.demandShift - p.supplyShift) * 0.8));
+          const eqQty = Math.max(10, Math.round((p.demandShift + p.supplyShift) * 1.1));
+          telEl.innerHTML = `<div>DEMAND: ${p.demandShift}% | SUPPLY: ${p.supplyShift}%</div><div>EQUILIBRIUM PRICE: $${eqPrice} | QUANTITY: ${eqQty} units</div>`;
+        }
+
+        simAnimId = requestAnimationFrame(frame);
+      }
+
+      frame();
+    }
+
+    // ------------------------------------------------------------------------
+    // 11. ADAPTIVE INTERACTIVE ASSESSMENTS
+    // ------------------------------------------------------------------------
+    function renderQuizItems(questions) {
+      state.quiz.questions = questions;
+      state.quiz.answers = {};
+      state.quiz.score = 0;
+ document.getElementById("quiz-score-badge").textContent = `Score: 0 / ${questions.length}`;
+
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = questions.map((q, qIdx) => `
+        <div class="border border-hairline surface-secondary p-5">
+          <div class="text-[10px] font-bold uppercase tracking-caps text-muted mb-1">QUESTION 0${qIdx + 1}</div>
+          <h4 class="font-display font-bold text-base text-strong mb-4">${escapeHTML(q.question)}</h4>
+          <div class="space-y-2">
+            ${q.options.map((opt, optIdx) => `
+              <button id="q-${qIdx}-opt-${optIdx}" onclick="submitQuizAnswer(${qIdx}, ${optIdx})"
+                class="w-full text-left p-3 surface-primary border border-hairline hover:border-strong text-xs sm:text-sm text-strong transition-colors flex items-center justify-between gap-3">
+                <span>${String.fromCharCode(65 + optIdx)}. ${escapeHTML(opt)}</span>
+                <span id="q-${qIdx}-badge-${optIdx}" class="text-[10px] font-bold uppercase tracking-caps"></span>
+              </button>
+            `).join("")}
+          </div>
+          <div id="q-${qIdx}-feedback" class="hidden mt-4 pt-3 border-t border-hairline text-xs text-body"></div>
+        </div>
+      `).join("");
+    }
+
+    function submitQuizAnswer(qIdx, optIdx) {
+      if (state.quiz.answers[qIdx] !== undefined) return;
+      state.quiz.answers[qIdx] = optIdx;
+
+      const q = state.quiz.questions[qIdx];
+      const isCorrect = optIdx === q.correctIndex;
+      if (isCorrect) state.quiz.score++;
+
+      document.getElementById("quiz-score-badge").textContent = `Score: ${state.quiz.score} / ${state.quiz.questions.length}`;
+
+      q.options.forEach((_, idx) => {
+        const btn = document.getElementById(`q-${qIdx}-opt-${idx}`);
+        const badge = document.getElementById(`q-${qIdx}-badge-${idx}`);
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+          btn.classList.add("btn-primary", "border-strong");
+          badge.textContent = "CORRECT";
+        } else if (idx === optIdx && !isCorrect) {
+          btn.classList.add("border-strong", "line-through", "opacity-75");
+          badge.textContent = "SELECTED";
+        }
+      });
+
+      const fb = document.getElementById(`q-${qIdx}-feedback`);
+      fb.classList.remove("hidden");
+      fb.innerHTML = `<strong class="text-strong uppercase tracking-caps text-[10px]">${isCorrect ? "MASTERED" : "REVIEW INSIGHT"}:</strong> ${escapeHTML(q.explanation)}`;
+    }
+
+    function generateQuizForTopic() {
+      synthesizeTopicArtifacts(state.topic);
+    }
+
+    // ------------------------------------------------------------------------
+    // 12. STUDIO TAB NAVIGATION & UTILITIES
+    // ------------------------------------------------------------------------
+    function switchStudioTab(tabName) {
+      state.activeTab = tabName;
+      const tabs = ["tutor", "notes", "simulations", "quiz"];
+
+      tabs.forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.setAttribute("aria-selected", "true");
+          btn.className = "studio-tab-btn py-4 px-3 text-xs font-bold uppercase tracking-caps border-b-2 border-strong text-strong surface-primary transition-all";
+        } else {
+          panel.classList.add("hidden");
+          btn.setAttribute("aria-selected", "false");
+          btn.className = "studio-tab-btn py-4 px-3 text-xs font-semibold uppercase tracking-caps border-b-2 border-transparent text-muted hover:text-strong transition-all";
+        }
+      });
+
+      // Update top header nav indicators
+      document.querySelectorAll(".nav-link[data-tab-target]").forEach(nav => {
+        if (nav.getAttribute("data-tab-target") === tabName) {
+          nav.className = "nav-link text-strong border-b border-strong pb-1 transition-all";
+        } else {
+          nav.className = "nav-link text-muted hover:text-strong pb-1 transition-all";
+        }
+      });
+
+      document.getElementById("learning-studio").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatAIText(text) {
+      const safe = escapeHTML(text);
+      return safe
+        .replace(/\*\*(.*?)\*\*/g, "<strong class='text-strong font-semibold'>$1</strong>")
+        .split("\n\n")
+        .map(p => `<p>${p.replace(/\n/g, "<br/>")}</p>`)
+        .join("");
+    }
+
+    // ------------------------------------------------------------------------
+    // 13. INITIALIZATION ON WINDOW LOAD
+    // ------------------------------------------------------------------------
+    window.onload = function () {
+      renderSimControls();
+      startSimulationLoop();
+      synthesizeTopicArtifacts(state.topic);
+    };
+  </script>
+</body>
+</html>
